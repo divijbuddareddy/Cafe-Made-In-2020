@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Made In 2020 | Specialty Coffee & Artisan Kitchen</title>
+    <meta name="description" content="Welcome to Cafe Made In 2020. Discover our specialty coffees, hand-crafted pizzas, quick bites, and delicious waffles in a luxury Midnight Forest & Champagne Gold aesthetic.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-body: #070c0a;
+            --bg-card: rgba(18, 28, 23, 0.65);
+            --bg-header: rgba(7, 12, 10, 0.85);
+            --primary: #dfb75c;
+            --primary-hover: #f0cb78;
+            --primary-light: rgba(223, 183, 92, 0.1);
+            --secondary: #8da89b;
+            --accent: #e5b058;
+            --text-main: #f4f7f5;
+            --text-muted: #8da396;
+            --border: rgba(223, 183, 92, 0.15);
+            --border-hover: rgba(223, 183, 92, 0.45);
+            --success: #81c784;
+            --danger: #e57373;
+            --font-heading: 'Fraunces', serif;
+            --font-body: 'Outfit', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --radius-sm: 8px; --radius-md: 16px; --radius-lg: 32px; --radius-full: 9999px;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 16px 40px rgba(223, 183, 92, 0.05);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(223, 183, 92, 0.05);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-body); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: #1e2d26; border: 2px solid var(--bg-body); border-radius: var(--radius-full); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
+        p { color: var(--text-muted); }
+        a { color: inherit; text-decoration: none; transition: var(--transition); }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 5rem; position: relative; }
+        .section-tagline { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--primary); font-weight: 800; display: inline-block; margin-bottom: 0.8rem; }
+        .section-title { font-size: 3.4rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 1.2rem; color: var(--text-main); }
+        .section-desc { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+        .section-divider { width: 60px; height: 3px; background-color: var(--primary); margin: 1.8rem auto 0; border-radius: var(--radius-full); box-shadow: 0 0 10px var(--primary); }
+        
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; padding: 1.1rem 2.6rem; font-weight: 700; border-radius: var(--radius-full); cursor: pointer; font-size: 0.85rem; border: 1px solid transparent; transition: var(--transition); text-transform: uppercase; letter-spacing: 1.5px; font-family: var(--font-body); }
+        .btn-primary { background-color: var(--primary); color: #070c0a; box-shadow: 0 8px 24px rgba(223, 183, 92, 0.2); }
+        .btn-primary:hover { transform: translateY(-3px); background-color: var(--primary-hover); box-shadow: 0 12px 30px rgba(223, 183, 92, 0.35); }
+        .btn-accent { background-color: transparent; color: var(--primary); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .btn-accent:hover { background-color: var(--primary-light); border-color: var(--primary); transform: translateY(-3px); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: #070c0a; transform: translateY(-3px); }
+        .btn-block { width: 100%; }
+        .main-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background-color: var(--bg-header); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); padding: 1.6rem 0; transition: var(--transition); }
+        .main-header.scroll { padding: 1.1rem 0; box-shadow: var(--shadow-sm); border-bottom: 1px solid var(--border-hover); }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900; color: var(--text-main); letter-spacing: -0.5px; display: flex; align-items: center; gap: 0.6rem; }
+        .logo span { color: var(--primary); text-shadow: 0 0 10px rgba(223, 183, 92, 0.3); }
+        .navbar { display: flex; list-style: none; gap: 2.8rem; align-items: center; }
+        .nav-link { font-weight: 600; color: var(--text-muted); font-size: 0.85rem; position: relative; padding: 0.5rem 0; text-transform: uppercase; letter-spacing: 1.5px; }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: var(--primary); transition: var(--transition); box-shadow: 0 0 8px var(--primary); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .mobile-toggle { display: none; font-size: 1.6rem; color: var(--primary); cursor: pointer; }
+        .hero { padding: 14rem 0 9rem; min-height: 100vh; display: flex; align-items: center; position: relative; background: linear-gradient(180deg, rgba(7, 12, 10, 0.8) 0%, rgba(7, 12, 10, 0.98) 100%), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1800&q=80') no-repeat center center/cover; }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 5rem; align-items: center; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.6rem; background-color: var(--primary-light); color: var(--primary); padding: 0.6rem 1.6rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2.5rem; border: 1px solid var(--border); }
+        .hero-title { font-size: 4.6rem; line-height: 1.1; font-weight: 900; margin-bottom: 1.8rem; color: var(--text-main); letter-spacing: -1.5px; }
+        .hero-title span { color: var(--primary); font-style: italic; text-shadow: 0 0 20px rgba(223, 183, 92, 0.2); }
+        .hero-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 3.5rem; line-height: 1.8; max-width: 580px; }
+        .hero-buttons { display: flex; gap: 1.5rem; margin-bottom: 5rem; flex-wrap: wrap; }
+        .hero-features { display: flex; gap: 4rem; border-top: 1px solid var(--border); padding-top: 3rem; }
+        .hero-feature-item { display: flex; align-items: center; gap: 1.2rem; }
+        .hero-feature-item i { color: var(--primary); font-size: 1.5rem; background-color: var(--primary-light); width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .hero-feature-item h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--text-main); }
+        .hero-image-panel { position: relative; height: 540px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+        .hero-image-panel img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); filter: brightness(0.85) contrast(1.1); }
+        .hero-image-panel:hover img { transform: scale(1.04); filter: brightness(0.95); }
+        .hero-image-badge { position: absolute; bottom: 2rem; left: 2rem; background: rgba(18, 28, 23, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); padding: 1.3rem 2rem; border-radius: var(--radius-md); box-shadow: var(--shadow-md); z-index: 10; }
+        .hero-image-badge h5 { font-family: var(--font-heading); font-size: 1.15rem; color: var(--primary); margin-bottom: 0.3rem; }
+        .hero-image-badge p { font-size: 0.85rem; color: var(--text-muted); }
+        .journey { padding: 9rem 0; background-color: #090f0c; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; }
+        .journey-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: center; }
+        .journey-timeline { display: flex; flex-direction: column; gap: 2.5rem; border-left: 2px dashed rgba(223, 183, 92, 0.25); padding-left: 2rem; }
+        .timeline-step { position: relative; }
+        .timeline-step::before { content: ''; position: absolute; left: calc(-2rem - 6px); top: 4px; width: 10px; height: 10px; border-radius: 50%; background-color: var(--primary); border: 2px solid var(--bg-body); box-shadow: 0 0 10px var(--primary); }
+        .timeline-year { font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary); font-weight: 800; margin-bottom: 0.4rem; }
+        .timeline-title { font-size: 1.25rem; color: var(--text-main); margin-bottom: 0.6rem; }
+        .timeline-desc { font-size: 0.92rem; color: var(--text-muted); }
+        .journey-text h2 { font-size: 3.4rem; color: var(--text-main); margin-bottom: 2rem; letter-spacing: -1px; }
+        .journey-text p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 3.5rem; color: var(--text-muted); }
+        .menu-section { padding: 9rem 0; background-color: var(--bg-body); }
+        .menu-controls { display: flex; flex-direction: column; align-items: center; gap: 2.5rem; margin-bottom: 5rem; }
+        .search-wrapper { position: relative; width: 100%; max-width: 600px; }
+        .search-wrapper i { position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.1rem; }
+        .search-wrapper input { width: 100%; padding: 1.25rem 1.5rem 1.25rem 3.8rem; background-color: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: var(--radius-full); font-family: var(--font-body); font-size: 1rem; color: var(--text-main); transition: var(--transition); box-shadow: var(--shadow-sm); }
+        .search-wrapper input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 20px rgba(223, 183, 92, 0.15); }
+        .diet-toggle { display: flex; background-color: var(--bg-card); border: 1px solid var(--border); padding: 0.4rem; border-radius: var(--radius-full); box-shadow: var(--shadow-sm); }
+        .diet-btn { border: none; background: none; padding: 0.8rem 2rem; border-radius: var(--radius-full); font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; cursor: pointer; color: var(--text-muted); transition: var(--transition); display: flex; align-items: center; gap: 0.6rem; text-transform: uppercase; letter-spacing: 1px; }
+        .diet-btn.active { background-color: var(--primary); color: #070c0a; }
+        .categories-tabs-scroll { width: 100%; overflow-x: auto; padding: 0.5rem 0 2rem; scrollbar-width: none; }
+        .categories-tabs-scroll::-webkit-scrollbar { display: none; }
+        .categories-tabs { display: flex; justify-content: center; gap: 0.8rem; width: max-content; margin: 0 auto; padding: 0 1rem; }
+        .category-btn { padding: 0.9rem 2.2rem; border: 1px solid var(--border); background-color: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: var(--radius-full); font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; cursor: pointer; color: var(--text-muted); transition: var(--transition); white-space: nowrap; letter-spacing: 1px; text-transform: uppercase; box-shadow: var(--shadow-sm); }
+        .category-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .category-btn.active { background-color: var(--primary); color: #070c0a; border-color: var(--primary); box-shadow: 0 6px 20px rgba(223, 183, 92, 0.25); }
+        .menu-list-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .menu-item-row { padding: 2.2rem; border: 1px solid var(--border); background-color: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: var(--radius-md); transition: var(--transition); display: flex; flex-direction: column; gap: 0.6rem; box-shadow: var(--shadow-sm); }
+        .menu-item-row:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(223, 183, 92, 0.1); }
+        .menu-item-top { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+        .menu-item-name-box { display: flex; align-items: center; gap: 0.8rem; }
+        .menu-item-name { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; color: var(--text-main); }
+        .diet-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; box-shadow: 0 0 8px currentColor; }
+        .diet-dot.veg { background-color: var(--success); color: var(--success); }
+        .diet-dot.non-veg { background-color: var(--danger); color: var(--danger); }
+        .menu-item-price { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+        .menu-item-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+        .menu-item-meta { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.4rem; flex-wrap: wrap; }
+        .menu-item-badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; background-color: rgba(223, 183, 92, 0.08); color: var(--primary); padding: 0.3rem 0.8rem; border-radius: var(--radius-full); letter-spacing: 0.5px; border: 1px solid rgba(223, 183, 92, 0.2); }
+        .menu-item-category-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; }
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 8rem 2rem; background-color: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); }
+        .no-results i { font-size: 4rem; color: var(--primary); margin-bottom: 2rem; opacity: 0.8; }
+        .no-results h3 { font-size: 1.6rem; color: var(--text-main); margin-bottom: 0.8rem; }
+        .reservation { padding: 9rem 0; background-color: #090f0c; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .reservation-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: center; }
+        .reservation-text h2 { font-size: 3.5rem; color: var(--text-main); margin-bottom: 2rem; letter-spacing: -1px; }
+        .reservation-text p { color: var(--text-muted); margin-bottom: 4rem; font-size: 1.1rem; line-height: 1.8; }
+        .reservation-bullets { display: flex; flex-direction: column; gap: 1.8rem; }
+        .bullet-item { display: flex; align-items: center; gap: 1.4rem; }
+        .bullet-item i { width: 42px; height: 42px; border-radius: 50%; background-color: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; border: 1px solid var(--border); }
+        .bullet-item span { font-weight: 600; color: var(--text-main); font-size: 1.05rem; }
+        .reservation-card { background-color: var(--bg-card); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid var(--border); padding: 4.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+        .reservation-card h3 { font-size: 2rem; color: var(--text-main); margin-bottom: 2.5rem; position: relative; letter-spacing: 0.5px; }
+        .reservation-card h3::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 50px; height: 3px; background-color: var(--primary); border-radius: var(--radius-full); box-shadow: 0 0 8px var(--primary); }
+        .res-form { display: flex; flex-direction: column; gap: 1.8rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.6rem; }
+        .form-group label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; }
+        .form-group input, .form-group select { padding: 1.1rem 1.3rem; background-color: rgba(7, 12, 10, 0.6); border: 1px solid var(--border); border-radius: var(--radius-full); font-family: var(--font-body); font-size: 0.95rem; color: var(--text-main); transition: var(--transition); }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 15px rgba(223, 183, 92, 0.2); }
+        .res-success-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #070c0a; display: flex; align-items: center; justify-content: center; padding: 3rem; opacity: 0; pointer-events: none; transition: var(--transition); z-index: 10; }
+        .res-success-overlay.active { opacity: 1; pointer-events: all; }
+        .success-box { text-align: center; display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .success-box i { font-size: 4.5rem; color: var(--primary); margin-bottom: 2rem; text-shadow: 0 0 15px rgba(223, 183, 92, 0.4); }
+        .success-box h4 { font-size: 2.2rem; color: var(--text-main); margin-bottom: 0.8rem; }
+        .success-box p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 2.5rem; }
+        .receipt-card { background-color: rgba(18, 28, 23, 0.8); border: 1px solid var(--primary); border-radius: var(--radius-md); padding: 2rem; width: 100%; max-width: 380px; margin-bottom: 2.5rem; text-align: left; box-shadow: 0 0 20px rgba(223, 183, 92, 0.1); }
+        .receipt-card p { margin-bottom: 0.8rem; font-size: 0.95rem; display: flex; justify-content: space-between; color: var(--text-main); }
+        .receipt-card p:last-child { margin-bottom: 0; }
+        .receipt-card strong { color: var(--primary); font-weight: 600; }
+        .footer { background-color: #040706; color: var(--text-muted); padding: 7rem 0 3rem; border-top: 3px solid var(--primary); }
+        .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6rem; margin-bottom: 6rem; }
+        .footer-brand h3 { font-size: 2rem; color: #ffffff; margin-bottom: 1.8rem; letter-spacing: -0.5px; }
+        .footer-brand h3 span { color: var(--primary); }
+        .footer-brand p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2.5rem; max-width: 320px; line-height: 1.8; }
+        .social-row { display: flex; gap: 1.2rem; }
+        .social-btn { width: 46px; height: 46px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: var(--transition); font-size: 1.15rem; }
+        .social-btn:hover { background-color: var(--primary); color: #070c0a; border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 6px 20px rgba(223, 183, 92, 0.3); }
+        .footer-col h4 { font-size: 1.25rem; color: #ffffff; margin-bottom: 2rem; position: relative; padding-bottom: 0.8rem; letter-spacing: 0.5px; }
+        .footer-col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background-color: var(--primary); }
+        .contact-list { list-style: none; display: flex; flex-direction: column; gap: 1.6rem; }
+        .contact-list li { display: flex; align-items: flex-start; gap: 1.2rem; font-size: 0.95rem; line-height: 1.7; }
+        .contact-list li i { color: var(--primary); margin-top: 0.3rem; font-size: 1.15rem; }
+        .contact-list li a { color: inherit; }
+        .contact-list li a:hover { color: #ffffff; }
+        .map-wrapper { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); }
+        .directions-link { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        .directions-link:hover { color: #ffffff; }
+        .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 3rem; text-align: center; font-size: 0.88rem; color: #5c6c62; }
+        .whatsapp-float { position: fixed; bottom: 2.5rem; right: 2.5rem; background-color: #25d366; color: #ffffff; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3); z-index: 999; transition: var(--transition); font-size: 2.1rem; }
+        .whatsapp-float:hover { transform: translateY(-5px) scale(1.05); background-color: #128c7e; box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5); }
+        .whatsapp-float::after { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #25d366; left: 0; top: 0; animation: pulse-ring 2s infinite ease-in-out; pointer-events: none; z-index: -1; }
+        @keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+        @media (max-width: 1024px) {
+            .hero-title { font-size: 3.2rem; }
+            .hero-grid { grid-template-columns: 1fr; gap: 5rem; }
+            .hero-image-panel { height: 460px; }
+            .journey-grid { grid-template-columns: 1fr; gap: 5rem; }
+            .menu-list-container { grid-template-columns: 1fr; gap: 2.5rem; }
+            .reservation-grid { grid-template-columns: 1fr; gap: 5rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 5rem; }
+            .footer-brand { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            .navbar { position: fixed; top: 80px; left: 0; width: 100%; height: calc(100vh - 80px); background-color: var(--bg-body); flex-direction: column; justify-content: center; gap: 2.8rem; transform: translateX(100%); z-index: 99; transition: var(--transition); border-top: 1px solid var(--border); }
+            .navbar.active { transform: translateX(0); }
+            .nav-link { font-size: 1.4rem; }
+            .hero-title { font-size: 2.8rem; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .hero-buttons .btn { width: 100%; }
+            .form-row { grid-template-columns: 1fr; gap: 1.8rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .footer-brand { grid-column: span 1; }
+            .reservation-card { padding: 3rem 2rem; }
+            .whatsapp-float { bottom: 2rem; right: 2rem; width: 56px; height: 56px; font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header" id="mainHeader">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">CAFE MADE IN <span>2020</span></a>
+            <ul class="navbar" id="navbar">
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">Our Origin</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#reservation" class="nav-link">Book Space</a></li>
+                <li><a href="#contact" class="nav-link">Find Us</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="hero-badge"><i class="fa-solid fa-gem"></i> Specialty Brews & Kitchen</div>
+                <h1 class="hero-title">Crafted <span>Since</span> 2020</h1>
+                <p class="hero-subtitle">Step into an immersive sanctuary of deep forest jade, champagne gold accents, and frosted glass elements. Serving hand-tossed artisan pizzas, premium loaded waffles, and rich single-origin espresso pulls daily.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-list"></i> Explore Menu</a>
+                    <a href="#reservation" class="btn btn-accent"><i class="fa-solid fa-chair"></i> Book Table</a>
+                </div>
+                <div class="hero-features">
+                    <div class="hero-feature-item">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div>
+                            <h4>Artisanal Cold Coffees</h4>
+                            <p>Premium rich extraction methods</p>
+                        </div>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                        <div>
+                            <h4>Sourdough & Bites</h4>
+                            <p>Freshly baked artisan snacks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-panel">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Specialty Pour Over Coffee brewing">
+                <div class="hero-image-badge">
+                    <h5>Luxury Boutique Lounge</h5>
+                    <p class="text-muted"><i class="fa-solid fa-clock"></i> Open 11:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="journey" id="about">
+        <div class="container journey-grid">
+            <div class="journey-timeline">
+                <div class="timeline-step">
+                    <div class="timeline-year">2020</div>
+                    <h3 class="timeline-title">The Foundation</h3>
+                    <p class="timeline-desc">Cafe Made In 2020 was born during a year of change. We started with a simple passion: to bring a cozy, premium specialty coffee culture to Pune.</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="timeline-year">2022</div>
+                    <h3 class="timeline-title">Artisan Baking</h3>
+                    <p class="timeline-desc">Expanded our kitchen to bake authentic sourdough breads, fresh buttery croissants, and signature gourmet loaded waffles daily.</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="timeline-year">Present</div>
+                    <h3 class="timeline-title">Specialty Hub</h3>
+                    <p class="timeline-desc">Today, we are a thriving community space for coffee aficionados, remote workers, and food lovers seeking delicious meals.</p>
+                </div>
+            </div>
+            <div class="journey-text">
+                <h2>Our Origin</h2>
+                <p>At Cafe Made In 2020, we believe coffee is a sensory craft. Every bean is sourced from select high-altitude micro-lots, medium-roasted to highlight natural profiles, and brewed with precision. Our kitchen balances this with fresh, hand-tossed artisan pizzas, grilled club sandwiches, and delicious waffles.</p>
+                <a href="#reservation" class="btn btn-outline">Visit Our Space</a>
+            </div>
+        </div>
+    </section>
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tagline">Freshly Crafted</span>
+                <h2 class="section-title">Explore Our Menu</h2>
+                <p class="section-desc">Filter by category or search below to explore our signature cold coffees, pizzas, quick bites, and sweet treats.</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="menu-controls">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="menuSearch" placeholder="Search menu (e.g. Cold Coffee, Pizza, Croissant, Fries, Pasta)...">
+                </div>
+                <div class="diet-toggle">
+                    <button class="diet-btn active" data-diet="all">All Items</button>
+                    <button class="diet-btn" data-diet="veg"><i class="fa-solid fa-leaf text-success"></i> Veg Only</button>
+                    <button class="diet-btn" data-diet="non-veg"><i class="fa-solid fa-drumstick-bite text-danger"></i> Non-Veg Only</button>
+                </div>
+            </div>
+            <div class="categories-tabs-scroll">
+                <div class="categories-tabs" id="categoryTabs"></div>
+            </div>
+            <div class="menu-list-container" id="menuGrid"></div>
+        </div>
+    </section>
+    <section class="reservation" id="reservation">
+        <div class="container reservation-grid">
+            <div class="reservation-text">
+                <h2>Book Your Space</h2>
+                <p>Secure a table instantly for remote work, brunch dates, or casual meetups. Let us know if you need high-speed Wi-Fi, power sockets, or quiet corners.</p>
+                <div class="reservation-bullets">
+                    <div class="bullet-item"><i class="fa-solid fa-check"></i><span>High-Speed Wi-Fi & Power Outlets</span></div>
+                    <div class="bullet-item"><i class="fa-solid fa-check"></i><span>Cozy corners or open glass tables</span></div>
+                    <div class="bullet-item"><i class="fa-solid fa-check"></i><span>No booking fees or complex reservations</span></div>
+                </div>
+            </div>
+            <div class="reservation-card">
+                <h3>Reservation Form</h3>
+                <form id="bookingForm" class="res-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingName">Full Name</label>
+                            <input type="text" id="bookingName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingPhone">Phone Number</label>
+                            <input type="tel" id="bookingPhone" required placeholder="09970009001">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingDate">Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTime">Time Slot</label>
+                            <select id="bookingTime" required>
+                                <option value="" disabled selected>Choose time</option>
+                                <option value="11:30 AM">11:30 AM (Brunch)</option>
+                                <option value="1:00 PM">1:00 PM</option>
+                                <option value="3:30 PM">3:30 PM (Coffee Hours)</option>
+                                <option value="6:00 PM">6:00 PM</option>
+                                <option value="8:00 PM">8:00 PM (Dinner)</option>
+                                <option value="9:30 PM">9:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingGuests">Guests</label>
+                            <select id="bookingGuests" required>
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="4">4 People</option>
+                                <option value="6">6+ People</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="seatingArea">Workspace Preference</label>
+                            <select id="seatingArea">
+                                <option value="no-pref">No Preference</option>
+                                <option value="quiet-corner">Quiet corner (With sockets)</option>
+                                <option value="glasshouse">Glasshouse (Lively Vibe)</option>
+                                <option value="lounge">Sofa Lounge</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;">Confirm Booking <i class="fa-solid fa-chevron-right"></i></button>
+                </form>
+                <div class="res-success-overlay" id="successOverlay">
+                    <div class="success-box">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h4>Space Booked!</h4>
+                        <p>We are preparing a spot for you. See your receipt details below:</p>
+                        <div class="receipt-card">
+                            <p><strong>Booking ID:</strong> <span id="resId">#B-2020</span></p>
+                            <p><strong>Date & Time:</strong> <span id="resDateTime">June 10 at 3:30 PM</span></p>
+                            <p><strong>Party Size:</strong> <span id="resGuests">2 Guests</span></p>
+                        </div>
+                        <button class="btn btn-outline btn-sm" id="resetBookingBtn">Book Another Spot</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer" id="contact">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>CAFE MADE IN <span>2020</span></h3>
+                <p>A trendy, modern specialty cafe featuring rich micro-lots, fresh sourdough pizzas, club sandwiches, and loaded waffles.</p>
+                <div class="social-row">
+                    <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Details</h4>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-map-location-dot"></i><span>Shop.No-: 1 first floor, Uma Nivas, Plot.No-: 554, opposite Ujjivan Bank, Basav Kalyan Nagar, Kher Section, Ambernath, Maharashtra 421501</span></li>
+                    <li><i class="fa-solid fa-phone"></i><a href="tel:09970009001">09970009001</a></li>
+                    <li><i class="fa-solid fa-envelope"></i><a href="mailto:hello@cafemadein2020.com">hello@cafemadein2020.com</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Find Us On Map</h4>
+                <div class="map-wrapper">
+                    <iframe src="https://maps.google.com/maps?q=Uma%20Nivas%2C%20Ambernath%2C%20Maharashtra%20421501&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="180" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <a href="https://maps.google.com/?q=Uma+Nivas+Ambernath+Maharashtra+421501" target="_blank" class="directions-link"><i class="fa-solid fa-diamond-turn-right"></i> Open Directions in Google Maps</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cafe Made In 2020. All rights reserved.</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/919970009001?text=Hi%20Cafe%20Made%20In%202020%2C%20I'd%20like%20to%20inquire%20about%20a%20table%20reservation." target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <script>
+        const MENU_DATA = [
+            { id: 1, name: "Cold Coffee", category: "cold-coffee", price: 100, desc: "Classic rich blended chilled milk and coffee recipe.", diet: "veg", tags: ["Classic"] },
+            { id: 2, name: "Cold Coffee with Ice Cream", category: "cold-coffee", price: 130, desc: "Chilled blended coffee topped with a premium scoop of vanilla ice cream.", diet: "veg", tags: ["Bestseller"] },
+            { id: 3, name: "Cold Hazelnut Coffee", category: "cold-coffee", price: 150, desc: "Blended coffee infused with rich aromatic hazelnut extracts.", diet: "veg", tags: [] },
+            { id: 4, name: "Double Caramel Sweet Cold Coffee", category: "cold-coffee", price: 150, desc: "Sweet chilled coffee double-infused with delicious caramel drizzle.", diet: "veg", tags: [] },
+            { id: 5, name: "Cold Caffe Americano", category: "cold-coffee", price: 130, desc: "Bold espresso shots pulled over cold filtered water and ice cubes.", diet: "veg", tags: ["Bold"] },
+            { id: 6, name: "Irish Latte", category: "cold-coffee", price: 160, desc: "Smooth espresso and chilled milk with sweet Irish cream flavor notes.", diet: "veg", tags: [] },
+            { id: 7, name: "Irish Cinnamon Latte", category: "cold-coffee", price: 160, desc: "Irish cream latte sprinkled with warm cinnamon spice powder.", diet: "veg", tags: [] },
+            { id: 8, name: "Cold Caffe Mocha", category: "cold-coffee", price: 170, desc: "Bold espresso blended with milk and sweet chocolate syrup over ice.", diet: "veg", tags: [] },
+            { id: 9, name: "Cold Dark Chocolate Mocha", category: "cold-coffee", price: 170, desc: "Chilled espresso infused with rich bittersweet dark chocolate.", diet: "veg", tags: ["Rich"] },
+            { id: 10, name: "Flat White (Cold)", category: "cold-coffee", price: 150, desc: "Velvety espresso micro-foam poured over chilled milk.", diet: "veg", tags: [] },
+            { id: 11, name: "Coffee Frappuccino", category: "cold-coffee", price: 180, desc: "Ice blended coffee drink topped with rich whipped cream.", diet: "veg", tags: ["Signature"] },
+            { id: 20, name: "Espresso (Single Shot)", category: "hot-brews", price: 70, desc: "A concentrated shot of roasted coffee bean extraction.", diet: "veg", tags: [] },
+            { id: 21, name: "Espresso (Double Shot)", category: "hot-brews", price: 90, desc: "Double shot of bold coffee extraction.", diet: "veg", tags: [] },
+            { id: 22, name: "Macchiato", category: "hot-brews", price: 90, desc: "Espresso marked with a small dollop of velvety milk foam.", diet: "veg", tags: [] },
+            { id: 23, name: "Americano", category: "hot-brews", price: 100, desc: "Espresso shots diluted with hot water for a clean, bold finish.", diet: "veg", tags: [] },
+            { id: 24, name: "Cappuccino", category: "hot-brews", price: 120, desc: "Classic hot brew with espresso, steamed milk, and thick foam layer.", diet: "veg", tags: ["Classic"] },
+            { id: 25, name: "Cafe Latte", category: "hot-brews", price: 130, desc: "Espresso shot topped with steamed milk and thin micro-foam.", diet: "veg", tags: [] },
+            { id: 26, name: "Flat White (Hot)", category: "hot-brews", price: 130, desc: "Velvety steamed milk poured over double espresso shots.", diet: "veg", tags: [] },
+            { id: 27, name: "Cafe Mocha", category: "hot-brews", price: 140, desc: "Espresso blended with hot milk and premium chocolate cocoa.", diet: "veg", tags: [] },
+            { id: 28, name: "Hot Chocolate", category: "hot-brews", price: 140, desc: "Rich and thick cocoa milk recipe served hot.", diet: "veg", tags: ["Cozy"] },
+            { id: 29, name: "Specialty Green Tea", category: "hot-brews", price: 60, desc: "Clean and refreshing herbal green tea leaves extract.", diet: "veg", tags: [] },
+            { id: 30, name: "Lemon Tea", category: "hot-brews", price: 60, desc: "Zesty black tea brewed with fresh lemon squeeze.", diet: "veg", tags: [] },
+            { id: 31, name: "Herbal Tea Blend", category: "hot-brews", price: 80, desc: "Calming infusion of natural roots and dry leaves.", diet: "veg", tags: [] },
+            { id: 40, name: "Margherita Pizza", category: "pizzas", price: 160, desc: "Classic cheese pizza topped with fresh tomato sauce and mozzarella.", diet: "veg", tags: ["Classic"] },
+            { id: 41, name: "Cheeseburst Pizza", category: "pizzas", price: 200, desc: "Fitted with a liquid cheese-stuffed crust layer.", diet: "veg", tags: [] },
+            { id: 42, name: "Exotic Veg Pizza", category: "pizzas", price: 210, desc: "Mozzarella pizza loaded with olives, bell peppers, corn, and jalapeños.", diet: "veg", tags: [] },
+            { id: 43, name: "Paneer Tikka Pizza", category: "pizzas", price: 230, desc: "Tender paneer cubes cooked in tikka marinade on a pizza base.", diet: "veg", tags: [] },
+            { id: 44, name: "Chicken Tikka Pizza", category: "pizzas", price: 230, desc: "Tender chicken chunks in tikka marinade on a fresh pizza base.", diet: "non-veg", tags: [] },
+            { id: 45, name: "Mushroom Pizza", category: "pizzas", price: 210, desc: "Rich mozzarella pizza topped with sautéed wild mushrooms.", diet: "veg", tags: [] },
+            { id: 46, name: "Paneer Tikka Masala Pizza (Spicy)", category: "pizzas", price: 250, desc: "Spiced paneer tikka masala base with jalapeños.", diet: "veg", tags: ["Spicy"] },
+            { id: 47, name: "Spicy Chicken Pizza", category: "pizzas", price: 250, desc: "Spicy chicken cubes, red onions, and hot chili oil.", diet: "non-veg", tags: ["Spicy"] },
+            { id: 48, name: "BBQ Paneer Pizza", category: "pizzas", price: 240, desc: "Paneer chunks tossed in sweet and tangy BBQ sauce.", diet: "veg", tags: [] },
+            { id: 49, name: "BBQ Chicken Pizza", category: "pizzas", price: 240, desc: "Barbeque chicken strips, onions, and bell peppers.", diet: "non-veg", tags: [] },
+            { id: 50, name: "Red Hot Pepper Paneer Pizza", category: "pizzas", price: 260, desc: "Spiced paneer cubes with red paprika and chili flakes.", diet: "veg", tags: [] },
+            { id: 51, name: "Red Hot Pepper Chicken Pizza", category: "pizzas", price: 260, desc: "Spicy chicken chunks with red paprika and hot jalapeno peppers.", diet: "non-veg", tags: [] },
+            { id: 52, name: "Roast Chicken Pizza", category: "pizzas", price: 240, desc: "Slow roasted chicken chunks, onion rings, and black olives.", diet: "non-veg", tags: [] },
+            { id: 53, name: "Pepperoni Pizza", category: "pizzas", price: 280, desc: "Mozzarella base topped with classic Italian sliced pepperoni.", diet: "non-veg", tags: ["Classic"] },
+            { id: 54, name: "Seafood Hot Pizza", category: "pizzas", price: 320, desc: "Shrimp and crab chunks drizzled with spicy marine sauce.", diet: "non-veg", tags: [] },
+            { id: 55, name: "Corn & Cheese Pizza", category: "pizzas", price: 190, desc: "Simple kids-favorite sweet corn kernels and mozzarella.", diet: "veg", tags: [] },
+            { id: 56, name: "Produce Heaven Pizza", category: "pizzas", price: 310, desc: "Loaded with double cheese, olives, mushrooms, corn, bell peppers.", diet: "veg", tags: ["Loaded"] },
+            { id: 60, name: "Cheese Croquettes", category: "bites-sandwiches", price: 120, desc: "Golden fried breaded cheese balls served with dip.", diet: "veg", tags: [] },
+            { id: 61, name: "Crispy Paneer Fingers", category: "bites-sandwiches", price: 150, desc: "Breaded paneer strips fried to a crisp crunch.", diet: "veg", tags: [] },
+            { id: 62, name: "Juicy Breast Burger", category: "bites-sandwiches", price: 130, desc: "Crispy chicken breast patty, lettuce, mayo in a sesame bun.", diet: "non-veg", tags: [] },
+            { id: 63, name: "Tandoori Chicken Roll", category: "bites-sandwiches", price: 120, desc: "Spiced chicken cubes wrapped in a soft flatbread.", diet: "non-veg", tags: [] },
+            { id: 64, name: "Juicy Chicken Roll", category: "bites-sandwiches", price: 130, desc: "Chicken chunks in sweet mayo marinade wrapped in flatbread.", diet: "non-veg", tags: [] },
+            { id: 65, name: "Coleslaw Paneer Roll", category: "bites-sandwiches", price: 120, desc: "Coleslaw veggies and paneer cubes wrapped in flatbread.", diet: "veg", tags: [] },
+            { id: 66, name: "Spicy Paneer Roll", category: "bites-sandwiches", price: 120, desc: "Tandoori paneer tikka wrapped in flatbread with green chutney.", diet: "veg", tags: [] },
+            { id: 67, name: "Veggie Club Sandwich", category: "bites-sandwiches", price: 160, desc: "Double-decker toasted bread loaded with cucumber, tomato, and cheese slice.", diet: "veg", tags: [] },
+            { id: 68, name: "Grilled Paneer Club Sandwich", category: "bites-sandwiches", price: 180, desc: "Layered club sandwich with paneer stuffing, grilled to a crisp.", diet: "veg", tags: [] },
+            { id: 69, name: "Roast Chicken Sandwich", category: "bites-sandwiches", price: 190, desc: "Toasted bread filled with shredded roast chicken and dressing.", diet: "non-veg", tags: [] },
+            { id: 70, name: "Grilled Chicken Club Sandwich", category: "bites-sandwiches", price: 210, desc: "Triple-layer club sandwich with chicken chunks, fried egg, and veggies.", diet: "non-veg", tags: ["Bestseller"] },
+            { id: 75, name: "French Fries (Medium)", category: "bites-sandwiches", price: 120, desc: "Classic salted potato fries.", diet: "veg", tags: [] },
+            { id: 76, name: "French Fries (Large)", category: "bites-sandwiches", price: 150, desc: "Classic salted potato fries (large portion).", diet: "veg", tags: [] },
+            { id: 77, name: "Peri Peri Fries (Medium)", category: "bites-sandwiches", price: 130, desc: "Potato fries tossed in spicy peri peri mix.", diet: "veg", tags: [] },
+            { id: 78, name: "Peri Peri Fries (Large)", category: "bites-sandwiches", price: 160, desc: "Potato fries tossed in spicy peri peri mix (large).", diet: "veg", tags: [] },
+            { id: 79, name: "Cheesy Fries", category: "bites-sandwiches", price: 180, desc: "Golden fries topped with liquid cheese sauce.", diet: "veg", tags: [] },
+            { id: 80, name: "Italian Fries (Medium)", category: "bites-sandwiches", price: 150, desc: "Fries tossed in italian herb seasoning and parmesan dusting.", diet: "veg", tags: [] },
+            { id: 81, name: "Italian Fries (Large)", category: "bites-sandwiches", price: 180, desc: "Fries tossed in italian herb seasoning and parmesan (large).", diet: "veg", tags: [] },
+            { id: 82, name: "Cheese Burst Fries", category: "bites-sandwiches", price: 220, desc: "Fries fully baked with double mozzarella cheese.", diet: "veg", tags: ["Loaded"] },
+            { id: 83, name: "Garlic Bread (Plain)", category: "bites-sandwiches", price: 110, desc: "Freshly baked artisan bread with garlic butter.", diet: "veg", tags: [] },
+            { id: 84, name: "Garlic Bread (Cheese)", category: "bites-sandwiches", price: 130, desc: "Garlic bread topped with melted cheese.", diet: "veg", tags: [] },
+            { id: 85, name: "Veggie Bruschetta Garlic Bread", category: "bites-sandwiches", price: 150, desc: "Toasted garlic bread topped with chopped tomatoes, basil, and olive oil.", diet: "veg", tags: [] },
+            { id: 86, name: "Nachos with Cheese Dip", category: "bites-sandwiches", price: 110, desc: "Crispy corn tortilla chips served with warm cheese dip.", diet: "veg", tags: [] },
+            { id: 87, name: "Cheesy Loaded Nachos", category: "bites-sandwiches", price: 150, desc: "Nachos loaded with beans, olives, jalapenos, and melted cheese.", diet: "veg", tags: [] },
+            { id: 88, name: "Crispy Chicken Strips", category: "bites-sandwiches", price: 180, desc: "Breaded chicken strips fried golden brown.", diet: "non-veg", tags: [] },
+            { id: 89, name: "BBQ Chicken Strips", category: "bites-sandwiches", price: 200, desc: "Chicken strips tossed in smokey sweet BBQ sauce.", diet: "non-veg", tags: [] },
+            { id: 90, name: "Mushroom Stuffed Buttons", category: "bites-sandwiches", price: 160, desc: "Mushroom cups stuffed with cheese, garlic, and herbs.", diet: "veg", tags: [] },
+            { id: 91, name: "Cafe Specialty Bruschetta", category: "bites-sandwiches", price: 220, desc: "Chef's special double-toasted sourdough bruschetta with balsamic glaze.", diet: "veg", tags: ["Chef's Special"] },
+            { id: 92, name: "Cafe Creamy Mushroom Toast", category: "bites-sandwiches", price: 240, desc: "Toasted bread topped with rich creamy garlic button mushrooms.", diet: "veg", tags: ["Chef's Special"] },
+            { id: 100, name: "Penne Alfredo Pasta (Veg)", category: "pastas", price: 180, desc: "Penne pasta cooked in white cream and parmesan sauce.", diet: "veg", tags: [] },
+            { id: 101, name: "Penne Alfredo Pasta (Non-Veg)", category: "pastas", price: 200, desc: "Penne pasta in cream sauce with grilled chicken bits.", diet: "non-veg", tags: [] },
+            { id: 102, name: "Arrabbiata Pasta (Veg)", category: "pastas", price: 180, desc: "Penne pasta tossed in spicy hand-crushed tomato sauce.", diet: "veg", tags: [] },
+            { id: 103, name: "Arrabbiata Pasta (Non-Veg)", category: "pastas", price: 200, desc: "Spicy tomato pasta tossed with roasted chicken chunks.", diet: "non-veg", tags: [] },
+            { id: 104, name: "Creamy Mushroom Pasta (Veg)", category: "pastas", price: 200, desc: "Pasta cooked with button mushrooms and rich white garlic cream.", diet: "veg", tags: [] },
+            { id: 105, name: "Creamy Mushroom Pasta (Non-Veg)", category: "pastas", price: 220, desc: "Pasta with mushrooms and chicken in rich white garlic cream.", diet: "non-veg", tags: [] },
+            { id: 106, name: "Pink Sauce Pasta (Veg)", category: "pastas", price: 220, desc: "Harmonious blend of rich pomodoro and white alfredo sauce.", diet: "veg", tags: [] },
+            { id: 107, name: "Pink Sauce Pasta (Non-Veg)", category: "pastas", price: 240, desc: "Pasta in rich pink sauce with grilled chicken chunks.", diet: "non-veg", tags: [] },
+            { id: 108, name: "Spaghetti with Meatballs", category: "pastas", price: 250, desc: "Italian spaghetti tossed in pomodoro sauce with tender meatballs.", diet: "non-veg", tags: ["Classic"] },
+            { id: 110, name: "Classic Waffle", category: "desserts", price: 120, desc: "Fresh waffle served with vanilla scoop and butter maple syrup.", diet: "veg", tags: [] },
+            { id: 111, name: "Nutella Waffle", category: "desserts", price: 150, desc: "Crisp waffle generously loaded with premium Nutella hazelnut chocolate.", diet: "veg", tags: ["Bestseller"] },
+            { id: 112, name: "Chocolate Crepe", category: "desserts", price: 130, desc: "Thin french crepe filled with sweet chocolate ganache.", diet: "veg", tags: [] },
+            { id: 113, name: "Banana Caramel Crepe", category: "desserts", price: 140, desc: "Crepe loaded with fresh sliced banana and rich caramel sauce.", diet: "veg", tags: [] },
+            { id: 114, name: "Strawberry Crepe", category: "desserts", price: 140, desc: "Crepe filled with fresh strawberry chunks and syrup.", diet: "veg", tags: [] },
+            { id: 115, name: "Brownie with Ice Cream", category: "desserts", price: 130, desc: "Fudge chocolate brownie served with a scoop of vanilla gelato.", diet: "veg", tags: [] },
+            { id: 116, name: "Pancakes with Honey", category: "desserts", price: 110, desc: "Three fluffy pancakes stacked and served with pure honey.", diet: "veg", tags: [] },
+            { id: 117, name: "Pancakes with Maple Syrup", category: "desserts", price: 120, desc: "Pancake stack served with classic maple syrup.", diet: "veg", tags: [] },
+            { id: 118, name: "Pancakes with Chocolate", category: "desserts", price: 130, desc: "Fluffy pancakes served with rich liquid chocolate ganache.", diet: "veg", tags: [] },
+            { id: 119, name: "Sizzling Brownie with Ice Cream", category: "desserts", price: 180, desc: "Fudge brownie served sizzling on a hot plate with cold ice cream scoop.", diet: "veg", tags: ["Bestseller"] },
+            { id: 120, name: "Chocolate Avalanche Sizzler", category: "desserts", price: 190, desc: "Chef's signature loaded chocolate sizzler with brownies, cookies, and chocolate syrup.", diet: "veg", tags: ["Signature"] },
+            { id: 121, name: "Blueberry Cheesecake", category: "desserts", price: 150, desc: "Silky baked cheese cake slice topped with blueberry compote.", diet: "veg", tags: [] },
+            { id: 122, name: "Strawberry Cheesecake", category: "desserts", price: 150, desc: "Baked cheese cake topped with sweet strawberry compote.", diet: "veg", tags: [] },
+            { id: 123, name: "Truffle Pastry Slice", category: "desserts", price: 90, desc: "Indulgent slice of rich dark chocolate truffle pastry.", diet: "veg", tags: [] },
+            { id: 124, name: "Red Velvet Pastry Slice", category: "desserts", price: 100, desc: "Rich and moist red velvet sponge layered with cream cheese frosting.", diet: "veg", tags: [] },
+            { id: 125, name: "Choco Chip Muffin", category: "desserts", price: 70, desc: "Soft baked muffin loaded with chocolate chips.", diet: "veg", tags: [] },
+            { id: 126, name: "Blueberry Muffin", category: "desserts", price: 70, desc: "Fluffy baked muffin filled with sweet blueberries.", diet: "veg", tags: [] },
+            { id: 127, name: "Butter Croissant", category: "desserts", price: 80, desc: "Flaky and buttery layered French croissant pastry.", diet: "veg", tags: [] },
+            { id: 128, name: "Chocolate Croissant", category: "desserts", price: 100, desc: "Buttery croissant filled with rich chocolate chocolate stick.", diet: "veg", tags: [] },
+            { id: 140, name: "Virgin Mojito", category: "mocktails", price: 110, desc: "Refreshing soda with mint leaves, lime juice, and sweet syrup.", diet: "veg", tags: ["Classic"] },
+            { id: 141, name: "Blue Lagoon Mocktail", category: "mocktails", price: 110, desc: "Chilled soda flavored with blue curacao citrus syrup.", diet: "veg", tags: [] },
+            { id: 142, name: "Orange Sunset", category: "mocktails", price: 120, desc: "Fruity blend of orange juice, sweet grenadine, and soda.", diet: "veg", tags: [] },
+            { id: 143, name: "Watermelon Cooler", category: "mocktails", price: 120, desc: "Chilled soda infused with fresh sweet watermelon extracts.", diet: "veg", tags: [] },
+            { id: 144, name: "Green Apple Soda", category: "mocktails", price: 120, desc: "Tart green apple syrup mixed with sparkling soda.", diet: "veg", tags: [] },
+            { id: 145, name: "Peach Iced Tea", category: "mocktails", price: 110, desc: "Brewed black tea served chilled with sweet peach flavor.", diet: "veg", tags: [] },
+            { id: 146, name: "Lemon Iced Tea", category: "mocktails", price: 100, desc: "Chilled black tea with fresh lemon juice squeeze.", diet: "veg", tags: [] }
+        ];
+        const CATEGORIES = [
+            { id: "all", name: "🌟 Full Menu" },
+            { id: "cold-coffee", name: "🥤 Cold Coffee" },
+            { id: "hot-brews", name: "☕ Hot Brews" },
+            { id: "pizzas", name: "🍕 Pizzas" },
+            { id: "bites-sandwiches", name: "🥪 Burgers & Bites" },
+            { id: "pastas", name: "🍝 Pastas" },
+            { id: "desserts", name: "🍰 Sweet Tooth" },
+            { id: "mocktails", name: "🍹 Mocktails" }
+        ];
+        let currentCategory = "all";
+        let currentDietFilter = "all";
+        let currentSearchQuery = "";
+        document.addEventListener("DOMContentLoaded", () => {
+            initScrollHeader();
+            initMobileNav();
+            renderCategories();
+            renderMenuItems();
+            initFilters();
+            initReservation();
+        });
+        function initScrollHeader() {
+            const header = document.getElementById("mainHeader");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) { header.classList.add("scroll"); }
+                else { header.classList.remove("scroll"); }
+            });
+        }
+        function initMobileNav() {
+            const toggle = document.getElementById("mobile-toggle");
+            const navbar = document.getElementById("navbar");
+            if (toggle && navbar) {
+                toggle.addEventListener("click", () => {
+                    navbar.classList.toggle("active");
+                    const icon = toggle.querySelector("i");
+                    if (navbar.classList.contains("active")) { icon.classList.replace("fa-bars", "fa-xmark"); }
+                    else { icon.classList.replace("fa-xmark", "fa-bars"); }
+                });
+                document.querySelectorAll(".nav-link").forEach(link => {
+                    link.addEventListener("click", () => {
+                        navbar.classList.remove("active");
+                        toggle.querySelector("i").classList.replace("fa-xmark", "fa-bars");
+                        document.querySelectorAll(".nav-link").forEach(item => item.classList.remove("active"));
+                        link.classList.add("active");
+                    });
+                });
+            }
+        }
+        function renderCategories() {
+            const tabs = document.getElementById("categoryTabs");
+            if (!tabs) return;
+            tabs.innerHTML = CATEGORIES.map(cat => `
+                <button class="category-btn ${cat.id === currentCategory ? 'active' : ''}" data-category="${cat.id}">
+                    ${cat.name}
+                </button>
+            `).join("");
+            tabs.querySelectorAll(".category-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    tabs.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentCategory = btn.getAttribute("data-category");
+                    renderMenuItems();
+                });
+            });
+        }
+        function renderMenuItems() {
+            const grid = document.getElementById("menuGrid");
+            if (!grid) return;
+            const items = MENU_DATA.filter(item => {
+                const matchCat = currentCategory === "all" || item.category === currentCategory;
+                const matchDiet = currentDietFilter === "all" || item.diet === currentDietFilter;
+                const matchSearch = item.name.toLowerCase().includes(currentSearchQuery.toLowerCase()) || 
+                                     item.desc.toLowerCase().includes(currentSearchQuery.toLowerCase());
+                return matchCat && matchDiet && matchSearch;
+            });
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <h3>No items match your query</h3>
+                        <p>Try clearing your search query or selecting a different category filter.</p>
+                    </div>
+                `;
+                return;
+            }
+            grid.innerHTML = items.map(item => `
+                <div class="menu-item-row">
+                    <div class="menu-item-top">
+                        <div class="menu-item-name-box">
+                            <span class="diet-dot ${item.diet}"></span>
+                            <span class="menu-item-name">${item.name}</span>
+                        </div>
+                        <span class="menu-item-price">₹${item.price}</span>
+                    </div>
+                    <p class="menu-item-desc">${item.desc}</p>
+                    <div class="menu-item-meta">
+                        ${item.tags.map(tag => `<span class="menu-item-badge">${tag}</span>`).join("")}
+                        <span class="menu-item-category-label">${item.category.replace("-", " ")}</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+        function initFilters() {
+            const search = document.getElementById("menuSearch");
+            if (search) {
+                search.addEventListener("input", (e) => {
+                    currentSearchQuery = e.target.value;
+                    renderMenuItems();
+                });
+            }
+            document.querySelectorAll(".diet-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".diet-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentDietFilter = btn.getAttribute("data-diet");
+                    renderMenuItems();
+                });
+            });
+        }
+        function initReservation() {
+            const form = document.getElementById("bookingForm");
+            const overlay = document.getElementById("successOverlay");
+            const reset = document.getElementById("resetBookingBtn");
+            const date = document.getElementById("bookingDate");
+            if (date) {
+                const today = new Date().toISOString().split("T")[0];
+                date.value = today;
+                date.min = today;
+            }
+            if (form && overlay) {
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const dateVal = document.getElementById("bookingDate").value;
+                    const timeVal = document.getElementById("bookingTime").value;
+                    const guests = document.getElementById("bookingGuests").value;
+                    const generatedId = "#B-" + Math.floor(1000 + Math.random() * 9000);
+                    document.getElementById("resId").innerText = generatedId;
+                    document.getElementById("resDateTime").innerText = `${dateVal} at ${timeVal}`;
+                    document.getElementById("resGuests").innerText = `${guests} Guests`;
+                    overlay.classList.add("active");
+                });
+            }
+            if (reset && overlay && form) {
+                reset.addEventListener("click", () => {
+                    overlay.classList.remove("active");
+                    form.reset();
+                    if (date) { date.value = new Date().toISOString().split("T")[0]; }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
